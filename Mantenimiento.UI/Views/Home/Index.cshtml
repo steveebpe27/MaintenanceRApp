@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Panel de Módulos";
+}
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <div class="breadcrumbs">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <span>/</span>
+            <span>Módulos</span>
+        </div>
+
+        <h1 class="hero-title">MANTENIMIENTO</h1>
+
+        <p class="hero-subtitle">
+            Bienvenidos al panel principal de Mantenimiento.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn btn-hero" asp-controller="HalogenFill" asp-action="Index">Ir a Halogen / Fill</a>
+            <a class="btn btn-outline-hero" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+        </div>
+    </div>
+</section>
+
+<section class="modules">
+    <div class="modules-container">
+        <h2 class="section-title">Módulos disponibles</h2>
+
+        <div class="module-grid">
+            <a class="module-card" asp-controller="HalogenFill" asp-action="Index">
+                <div class="module-card-title">Halogen / Fill</div>
+                <div class="module-card-desc">
+                    Acceso al módulo (por ahora el único activo).
+                </div>
+                <div class="module-card-cta">Abrir módulo →</div>
+            </a>
+
+            <div class="module-card module-card-disabled">
+                <div class="module-card-title">Próximos módulos</div>
+                <div class="module-card-desc">
+                    Reservados para futuras integraciones.
+                </div>
+                <div class="module-card-cta">Próximamente</div>
+            </div>
+        </div>
+    </div>
+</section>

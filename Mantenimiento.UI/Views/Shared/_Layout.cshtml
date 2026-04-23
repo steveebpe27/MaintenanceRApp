@@ -1,0 +1,46 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Mantenimiento</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-container">
+            <a class="brand" asp-controller="Home" asp-action="Index">MANTENIMIENTO</a>
+
+            <nav class="navlinks">
+                <a class="navlink" asp-controller="Home" asp-action="Index">Módulos</a>
+                <a class="navlink" asp-controller="HalogenFill" asp-action="Index">Halogen / Fill</a>
+            </nav>
+
+            <div class="auth-area">
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <span class="user-pill">Hola, @User.Identity?.Name</span>
+
+                    <form class="inline-form" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post">
+                        <button type="submit" class="btn btn-outline">Cerrar sesión</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="page">
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

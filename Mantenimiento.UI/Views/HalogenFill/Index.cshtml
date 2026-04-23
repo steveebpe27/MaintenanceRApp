@@ -1,0 +1,46 @@
+﻿@model List<Mantenimiento.Abstracciones.DTO.HalogenFillItemDto>
+@{
+    ViewData["Title"] = "Halogen / Fill";
+}
+
+<div class="module-page">
+    <div class="module-header">
+        <div class="breadcrumbs">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <span>/</span>
+            <span>Halogen / Fill</span>
+        </div>
+
+        <h1>Halogen / Fill</h1>
+        <p class="muted">
+            Datos de prueba usando la estructura Abstracciones → LN → AD.
+        </p>
+    </div>
+
+    <div class="module-body">
+        <div class="card">
+            <h3>Listado</h3>
+
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; padding:8px; border-bottom:1px solid #e5e7eb;">ID</th>
+                        <th style="text-align:left; padding:8px; border-bottom:1px solid #e5e7eb;">Nombre</th>
+                        <th style="text-align:left; padding:8px; border-bottom:1px solid #e5e7eb;">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="padding:8px; border-bottom:1px solid #f1f5f9;">@item.Id</td>
+                            <td style="padding:8px; border-bottom:1px solid #f1f5f9;">@item.Nombre</td>
+                            <td style="padding:8px; border-bottom:1px solid #f1f5f9;">@item.Estado</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
